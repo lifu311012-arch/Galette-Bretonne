@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFU MEOW｜法式布列塔尼酥餅專門店</title>
+  <meta name="description" content="剛剛好的法式日常——減糖厚酥、常溫即享的布列塔尼酥餅專門店。法國發酵奶油 × 減糖配方 × 台灣茶與原型堅果。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-oat: #F2E9DC;
+      --bg-card: #FFFFFF;
+      --text-espresso: #3B281E;
+      --text-muted: #725D50;
+      --accent-caramel: #9B643D;
+      --accent-caramel-dark: #7E4E2D;
+      --accent-gold: #C79C6E;
+      --border-soft: #E6DAC8;
+      --success-bg: #EEF5EE;
+      --success-text: #2F5D3A;
+      --shadow-sm: 0 4px 16px rgba(59, 40, 30, 0.05);
+      --shadow-md: 0 12px 32px rgba(59, 40, 30, 0.08);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-espresso);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-espresso);
+      letter-spacing: 0.08em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent-caramel); }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text-espresso);
+      color: #FFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .cart-pill:hover {
+      background: var(--accent-caramel);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: var(--accent-gold);
+      color: #FFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-caramel);
+      background: var(--bg-oat);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.06em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.28;
+      margin-bottom: 18px;
+      color: var(--text-espresso);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 26px;
+      max-width: 520px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 30px;
+      font-size: 0.9rem;
+      color: var(--text-espresso);
+    }
+
+    .hero-highlights span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-highlights span::before {
+      content: "✦";
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent-caramel);
+      color: #FFF;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-caramel-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-espresso);
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-caramel);
+      color: var(--accent-caramel);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Hero Photo Card */
+    .hero-visual {
+      position: relative;
+      background: var(--bg-card);
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-oat);
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-visual:hover .hero-photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6px 4px;
+      gap: 12px;
+    }
+
+    .hero-caption-title {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-espresso);
+    }
+
+    .hero-caption-price {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-caramel);
+      background: var(--bg-oat);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-caramel);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Brand Story */
+    .story-section {
+      background: var(--bg-oat);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-num {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Menu / Products */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--text-espresso);
+      color: #FFF;
+      border-color: var(--text-espresso);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .product-top {
+      margin-bottom: 16px;
+    }
+
+    .product-cat {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-caramel);
+      background: var(--bg-oat);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .product-cat.limited {
+      background: #F9EBE4;
+      color: #A84A28;
+    }
+
+    .product-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .product-spec {
+      font-size: 0.78rem;
+      color: #9A8474;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+      gap: 10px;
+    }
+
+    .product-price {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-espresso);
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-card);
+      color: var(--text-espresso);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .qty-btn:hover {
+      background: var(--accent-caramel);
+      color: #FFF;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* Order Section */
+    .order-section {
+      background: var(--bg-oat);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .free-ship-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+    }
+
+    .free-ship-box.reached {
+      background: var(--success-bg);
+      border-color: #C4DFC7;
+      color: var(--success-text);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #E7DDD0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-caramel);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .free-ship-box.reached .progress-fill {
+      background: var(--success-text);
+    }
+
+    .cart-list {
+      list-style: none;
+      margin-bottom: 18px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 12px;
+      font-size: 0.92rem;
+      background: var(--bg-cream);
+      border-radius: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 0.92rem;
+      gap: 10px;
+    }
+
+    .cart-item-name { font-weight: 500; }
+    .cart-item-meta { font-size: 0.82rem; color: var(--text-muted); }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--text-espresso);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-espresso);
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-espresso);
+    }
+
+    .req { color: #B94A32; margin-left: 3px; }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #FFFDF9;
+      color: var(--text-espresso);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-caramel);
+      box-shadow: 0 0 0 3px rgba(155, 100, 61, 0.14);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .faq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .faq-card h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text-espresso);
+    }
+
+    .faq-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text-espresso);
+      color: #E7DDD0;
+      padding: 44px 0 36px;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFF;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .ig-link:hover { background: var(--accent-caramel); }
+
+    .footer-meta {
+      width: 100%;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #BFB0A0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 22, 16, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .order-preview {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+      margin: 14px 0 18px;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid, .order-grid { grid-template-columns: 1fr; }
+      .feature-grid, .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .feature-grid, .product-grid, .faq-grid, .form-row { grid-template-columns: 1fr; }
+      .hero { padding: 36px 0 44px; }
+      section { padding: 48px 0; }
+      .panel { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">LIFU MEOW</span>
+        <span class="brand-sub">法式布列塔尼酥餅專門店</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#story">品牌理念</a>
+        <a href="#menu">餅乾選購</a>
+        <a href="#order">線上訂購</a>
+        <a href="#faq">訂購須知</a>
+      </nav>
+      <a href="#order" class="cart-pill">
+        <span>購物清單</span>
+        <span class="cart-badge" id="headerCartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">專注純餅乾品類・常溫法式茶點</span>
+        <h1>剛剛好的法式日常<br>減糖厚酥・常溫即享</h1>
+        <p class="hero-desc">
+          我們只做一件事，把法式布列塔尼酥餅做到剛剛好。嚴選法國發酵奶油與減糖配方，融合台灣茶香與天然堅果，常溫保存 14–30 天，無論午後獨享或質感送禮都輕鬆無負擔。
+        </p>
+        <div class="hero-highlights">
+          <span>法國發酵奶油 × 減糖配方</span>
+          <span>100% 純酥餅專門店</span>
+          <span>常溫賣貨便 $38・滿千免運</span>
+        </div>
+        <div class="btn-group">
+          <a href="#menu" class="btn-primary">立即挑選口味</a>
+          <a href="https://www.instagram.com/lifu_meow/" target="_blank" rel="noopener" class="btn-outline">IG：@lifu_meow</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo-wrap">
+          <img src="hero-cookie.jpg" alt="手工厚烤‧鹽之花發酵奶油布列塔尼酥餅" />
+        </div>
+        <div class="hero-caption">
+          <span class="hero-caption-title">手工厚烤‧鹽之花發酵奶油</span>
+          <span class="hero-caption-price">單片 NT$55 起</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section id="story" class="story-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Brand Philosophy</div>
+        <h2 class="section-title">為什麼專注只做布列塔尼酥餅？</h2>
+        <p class="section-sub">不涉足蛋黃酥、月餅等中式糕餅，將所有研發心力留在每一片厚實酥鬆的法式酥餅。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-num">01 / LIGHTER FRENCH</div>
+          <h3>減糖不減香的平衡配方</h3>
+          <p>改良傳統法式重油重糖比例，以法國發酵奶油搭配海藻糖減糖調和，入口酥脆化口、尾韻帶有淡雅鹽之花鹹香，配茶或黑咖啡剛剛好。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">02 / REAL INGREDIENTS</div>
+          <h3>台灣茶香與原型食材</h3>
+          <p>不依賴人工香精，以焙茶、玄米茶、伯爵紅茶、天然堅果與果乾入餅，讓健康訴求回歸純粹好吃的日常享受。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">03 / AMBIENT FRIENDLY</div>
+          <h3>常溫保存，網購無高運費</h3>
+          <p>單片獨立封口搭配脫氧保鮮，常溫賞味期 14–30 天，免去冷凍低溫宅配的高額門檻，7-11 常溫賣貨便輕鬆取貨。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Our Cookies</div>
+        <h2 class="section-title">全系列布列塔尼酥餅選購</h2>
+        <p class="section-sub">點選下方「＋」即可加入購物清單，系統將自動計算商品總額與免運進度。</p>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-cat="all">全部商品</button>
+        <button class="filter-btn" data-cat="classic">經典常態</button>
+        <button class="filter-btn" data-cat="tea">台灣茶／原型食材</button>
+        <button class="filter-btn" data-cat="limited">季節限定</button>
+        <button class="filter-btn" data-cat="box">入門組／質感禮盒</button>
+        <button class="filter-btn" data-cat="drink">茶飲加購</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Order Section -->
+  <section id="order" class="order-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Online Order</div>
+        <h2 class="section-title">線上訂購與金額試算</h2>
+        <p class="section-sub">滿 NT$1,000 即享免運優惠，支援 7-11 常溫賣貨便（$38）、超商取貨與常溫宅配。</p>
+      </div>
+
+      <div class="order-grid">
+        <!-- Cart Summary -->
+        <div class="panel">
+          <h3>購物明細</h3>
+          <div class="free-ship-box" id="freeShipBox">
+            <div id="freeShipText">再湊 <strong>NT$1,000</strong> 即可享免運優惠</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="freeShipBar"></div>
+            </div>
+          </div>
+
+          <ul class="cart-list" id="cartList">
+            <li class="cart-empty">尚未選購商品，請從上方菜單挑選您喜歡的口味。</li>
+          </ul>
+
+          <div class="summary-row">
+            <span>商品小計</span>
+            <span id="subtotalText">NT$0</span>
+          </div>
+          <div class="summary-row">
+            <span>預估運費</span>
+            <span id="shippingText">NT$0</span>
+          </div>
+          <div class="summary-total">
+            <span>訂單總金額</span>
+            <span id="grandTotalText">NT$0</span>
+          </div>
+        </div>
+
+        <!-- Order Form -->
+        <div class="panel">
+          <h3>收件與訂購資訊</h3>
+          <form id="orderForm">
+            <!-- 預留串接 Google Apps Script / 後端之隱藏欄位 -->
+            <input type="hidden" name="order_items_json" id="orderItemsJson" />
+            <input type="hidden" name="order_items_text" id="orderItemsText" />
+            <input type="hidden" name="subtotal" id="inputSubtotal" />
+            <input type="hidden" name="shipping_fee" id="inputShippingFee" />
+            <input type="hidden" name="grand_total" id="inputGrandTotal" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName">訂購人姓名<span class="req">*</span></label>
+                <input type="text" id="customerName" name="customer_name" class="form-control" placeholder="請輸入真實姓名" required />
+              </div>
+              <div class="form-group">
+                <label for="customerPhone">聯絡手機<span class="req">*</span></label>
+                <input type="tel" id="customerPhone" name="customer_phone" class="form-control" placeholder="09xx-xxx-xxx" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerIg">IG 帳號（聯繫對帳用）<span class="req">*</span></label>
+                <input type="text" id="customerIg" name="customer_ig" class="form-control" placeholder="@your_ig_id" required />
+              </div>
+              <div class="form-group">
+                <label for="customerEmail">電子信箱（選填）</label>
+                <input type="email" id="customerEmail" name="customer_email" class="form-control" placeholder="example@email.com" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="shippingMethod">寄送方式<span class="req">*</span></label>
+              <select id="shippingMethod" name="shipping_method" class="form-control" required>
+                <option value="myship" data-fee="38">7-ELEVEN 常溫賣貨便（運費 NT$38，滿千免運）</option>
+                <option value="cvs" data-fee="60">常溫超商取貨（運費 NT$60，滿千免運）</option>
+                <option value="home" data-fee="120">常溫宅配到府（運費 NT$120，滿千免運）</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="shippingAddress" id="addressLabel">7-ELEVEN 取貨門市（店名／店號）<span class="req">*</span></label>
+              <input type="text" id="shippingAddress" name="shipping_address" class="form-control" placeholder="例如：竹田門市（店號 123456）" required />
+            </div>
+
+            <div class="form-group">
+              <label for="orderNote">備註需求（選填）</label>
+              <textarea id="orderNote" name="order_note" rows="3" class="form-control" placeholder="例如：禮盒口味偏好、預計送禮日期、是否需要附提袋或小卡"></textarea>
+              <div class="form-hint">※ 本表單已預留串接欄位，送出後可一鍵複製訂單明細至 IG @lifu_meow 確認。</div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%;">送出訂購單</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Information</div>
+        <h2 class="section-title">訂購須知與保存方式</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h4>常溫可以保存多久？</h4>
+          <p>每片布列塔尼酥餅皆採獨立封口與脫氧保鮮包裝，陰涼乾燥處常溫賞味期為 14–30 天（實際日期標示於包裝背面），拆封後請盡早享用。</p>
+        </div>
+        <div class="faq-card">
+          <h4>過敏原與飲食標示</h4>
+          <p>本產品含有蛋、奶製品、含麩質之穀物，部分口味含有堅果類與乳酪，對上述成分過敏者請斟酌選購。</p>
+        </div>
+        <div class="faq-card">
+          <h4>下單後多久出貨？</h4>
+          <p>工作室採接單後新鮮手工製作，確認訂單與付款後約 3–7 個工作天依序寄出；若有節慶送禮或指定日期需求，請先於備註欄註明。</p>
+        </div>
+        <div class="faq-card">
+          <h4>運費與免運規則</h4>
+          <p>7-ELEVEN 常溫賣貨便運費 NT$38、一般常溫超商取貨 NT$60、常溫宅配 NT$120；單筆消費滿 NT$1,000 即享免運優惠。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">LIFU MEOW</div>
+          <p>減糖厚酥・常溫即享的法式布列塔尼酥餅專門店</p>
+        </div>
+        <div>
+          <a href="https://www.instagram.com/lifu_meow/" target="_blank" rel="noopener" class="ig-link">
+            Instagram：@lifu_meow
+          </a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>食品業者登錄字號：籌備申辦中（預留欄位）</span>
+        <span>© 2026 LIFU MEOW Bakery Studio. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-box">
+      <h3>訂單明細已產生</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted);">請點擊下方按鈕複製明細，私訊傳送至 IG <strong>@lifu_meow</strong> 完成最後確認。</p>
+      <div class="order-preview" id="modalPreview"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="closeModalBtn">關閉</button>
+        <button type="button" class="btn-primary" id="copyOrderBtn">複製訂單明細</button>
+        <a href="https://www.instagram.com/lifu_meow/" target="_blank" rel="noopener" class="btn-primary">前往 IG 私訊</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 若未來要串接 Google Apps Script，請將部署後的 Web App 網址貼於下方引號內：
+    // 例如：const GAS_WEB_APP_URL = "https://script.google.com/macros/s/xxxxx/exec";
+    // =========================================================================
+    const GAS_WEB_APP_URL = "";
+    const FREE_SHIPPING_THRESHOLD = 1000;
+
+    const PRODUCTS = [
+      { id: "c1", cat: "classic", catLabel: "經典常態", name: "鹽之花原味發酵奶油", price: 55, spec: "單顆獨立封口｜約 45–50g", desc: "法國發酵奶油搭配微鹹鹽之花，厚實酥鬆、奶香純粹。" },
+      { id: "c2", cat: "classic", catLabel: "經典常態", name: "特濃微苦可可（減糖）", price: 60, spec: "單顆獨立封口｜約 45–50g", desc: "大人系醇厚可可香氣，低甜不膩，尾韻微苦回甘。" },
+
+      { id: "t1", cat: "tea", catLabel: "台灣茶／原型食材", name: "鹿兒島焙茶酥餅", price: 65, spec: "單顆獨立封口｜約 45–50g", desc: "溫潤炭焙茶香與發酵奶油交織，無糖茶愛好者首選。" },
+      { id: "t2", cat: "tea", catLabel: "台灣茶／原型食材", name: "日式玄米茶酥餅", price: 65, spec: "單顆獨立封口｜約 45–50g", desc: "淡雅穀物炒米清香，入口酥脆清爽、層次豐富。" },
+      { id: "t3", cat: "tea", catLabel: "台灣茶／原型食材", name: "蜂蜜堅果酥餅", price: 70, spec: "單顆獨立封口｜約 45–50g", desc: "以天然蜂蜜與烘焙綜合堅果入餅，自然增添堅果香與嚼感。" },
+      { id: "t4", cat: "tea", catLabel: "台灣茶／原型食材", name: "伯爵紅茶酥餅", price: 65, spec: "單顆獨立封口｜約 45–50g", desc: "細磨伯爵茶葉散發佛手柑清香，經典法式下午茶風味。" },
+
+      { id: "l1", cat: "limited", catLabel: "季節限定", name: "柚香檸檬海鹽酥餅", price: 75, spec: "限量預購｜約 45–50g", desc: "清新柑橘果皮與海鹽點綴，酸香解膩、餘韻迷人。" },
+      { id: "l2", cat: "limited", catLabel: "季節限定", name: "無花果乳酪酥餅", price: 75, spec: "限量預購｜約 45–50g", desc: "果乾微甜顆粒結合醇香乳酪，微奢層次口感。" },
+      { id: "l3", cat: "limited", catLabel: "季節限定", name: "焦糖海鹽核桃酥餅", price: 75, spec: "限量預購｜約 45–50g", desc: "手煮微苦焦糖與酥脆核桃碎，鹹甜交錯越嚼越香。" },
+
+      { id: "b1", cat: "box", catLabel: "獨享入門組", name: "經典＋茶香 4 入獨享盒", price: 240, spec: "4 入牛皮質感小盒", desc: "新客入門首選，內含原味、可可、焙茶、伯爵各 1 入。" },
+      { id: "b2", cat: "box", catLabel: "獨享入門組", name: "經典＋茶香 6 入分享盒", price: 360, spec: "6 入質感小紙盒", desc: "辦公室午後分享推薦，經典與人氣茶香一次滿足。" },
+      { id: "b3", cat: "box", catLabel: "質感送禮禮盒", name: "全口味綜合 8 入精裝禮盒", price: 480, spec: "8 入精裝禮盒（附提袋）", desc: "送禮主力款，集結常態與茶香人氣風味，體面大方。" },
+      { id: "b4", cat: "box", catLabel: "質感送禮禮盒", name: "全口味綜合 9 入精裝禮盒", price: 540, spec: "9 入精裝禮盒（附提袋）", desc: "經典、茶香與季節限定全收錄，適合聚會與企業伴手禮。" },
+      { id: "b5", cat: "box", catLabel: "質感送禮禮盒", name: "全口味綜合 12 入精裝禮盒", price: 720, spec: "12 入精裝禮盒（附提袋）", desc: "豐盛分享大禮盒，節慶送禮或團隊團購首選。" },
+
+      { id: "d1", cat: "drink", catLabel: "茶飲加購", name: "無咖啡因黑豆茶包（單包）", price: 25, spec: "獨立茶包｜無咖啡因", desc: "烘焙台灣青仁黑豆，溫潤甘甜，傍晚配酥餅也不怕睡不著。" },
+      { id: "d2", cat: "drink", catLabel: "茶飲加購", name: "無咖啡因蕎麥茶包（單包）", price: 25, spec: "獨立茶包｜無咖啡因", desc: "清爽黃金蕎麥穀香，完美襯托發酵奶油酥餅風味。" },
+      { id: "d3", cat: "drink", catLabel: "茶飲加購", name: "無咖啡因穀物茶 5 入袋", price: 120, spec: "5 入綜合袋裝", desc: "黑豆與蕎麥綜合 5 入組，一次備齊整週下午茶搭檔。" },
+      { id: "d4", cat: "drink", catLabel: "茶飲加購", name: "精選中深焙濾掛黑咖啡", price: 35, spec: "單包 10g｜堅果可可調", desc: "厚實溫潤不酸澀，與減糖布列塔尼酥餅絕配。" }
+    ];
+
+    const cart = {};
+    let currentFilter = "all";
+
+    const productGrid = document.getElementById("productGrid");
+    const cartList = document.getElementById("cartList");
+    const headerCartCount = document.getElementById("headerCartCount");
+    const subtotalText = document.getElementById("subtotalText");
+    const shippingText = document.getElementById("shippingText");
+    const grandTotalText = document.getElementById("grandTotalText");
+    const freeShipBox = document.getElementById("freeShipBox");
+    const freeShipText = document.getElementById("freeShipText");
+    const freeShipBar = document.getElementById("freeShipBar");
+    const shippingMethodEl = document.getElementById("shippingMethod");
+    const addressLabelEl = document.getElementById("addressLabel");
+    const shippingAddressEl = document.getElementById("shippingAddress");
+
+    function renderProducts() {
+      const filtered = currentFilter === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.cat === currentFilter);
+
+      productGrid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const limitedClass = p.cat === "limited" ? "limited" : "";
+        return `
+          <article class="product-card">
+            <div class="product-top">
+              <span class="product-cat ${limitedClass}">${p.catLabel}</span>
+              <h3 class="product-name">${p.name}</h3>
+              <p class="product-desc">${p.desc}</p>
+              <div class="product-spec">${p.spec}</div>
+            </div>
+            <div class="product-bottom">
+              <span class="product-price">NT$${p.price}</span>
+              <div class="qty-control">
+                <button type="button" class="qty-btn" aria-label="減少數量" onclick="updateQty('${p.id}', -1)">−</button>
+                <span class="qty-val" id="qty-${p.id}">${qty}</span>
+                <button type="button" class="qty-btn" aria-label="增加數量" onclick="updateQty('${p.id}', 1)">＋</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateQty(id, delta) {
+      const next = Math.max(0, (cart[id] || 0) + delta);
+      if (next === 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      const el = document.getElementById(`qty-${id}`);
+      if (el) el.textContent = next;
+      renderCart();
+    }
+
+    function getShippingFee(subtotal) {
+      if (subtotal === 0) return 0;
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) return 0;
+      const opt = shippingMethodEl.options[shippingMethodEl.selectedIndex];
+      return Number(opt.dataset.fee || 0);
+    }
+
+    function renderCart() {
+      const items = Object.entries(cart).map(([id, qty]) => {
+        const prod = PRODUCTS.find(p => p.id === id);
+        return { ...prod, qty, lineTotal: prod.price * qty };
+      });
+
+      const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = items.reduce((sum, i) => sum + i.lineTotal, 0);
+      const shippingFee = getShippingFee(subtotal);
+      const grandTotal = subtotal + shippingFee;
+
+      headerCartCount.textContent = totalQty;
+
+      if (items.length === 0) {
+        cartList.innerHTML = `<li class="cart-empty">尚未選購商品，請從上方菜單挑選您喜歡的口味。</li>`;
+      } else {
+        cartList.innerHTML = items.map(i => `
+          <li class="cart-item">
+            <div>
+              <div class="cart-item-name">${i.name}</div>
+              <div class="cart-item-meta">NT$${i.price} × ${i.qty}</div>
+            </div>
+            <strong>NT$${i.lineTotal}</strong>
+          </li>
+        `).join("");
+      }
+
+      // Free shipping progress
+      const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      freeShipBar.style.width = pct + "%";
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        freeShipBox.classList.add("reached");
+        freeShipText.innerHTML = `已達免運門檻！本筆訂單享 <strong>免運費</strong> 優惠`;
+      } else {
+        freeShipBox.classList.remove("reached");
+        const diff = FREE_SHIPPING_THRESHOLD - subtotal;
+        freeShipText.innerHTML = `再湊 <strong>NT$${diff}</strong> 即可享免運優惠`;
+      }
+
+      subtotalText.textContent = `NT$${subtotal}`;
+      shippingText.textContent = subtotal > 0 && shippingFee === 0 ? "免運費 (NT$0)" : `NT$${shippingFee}`;
+      grandTotalText.textContent = `NT$${grandTotal}`;
+
+      // Sync hidden fields for GAS/backend
+      document.getElementById("orderItemsJson").value = JSON.stringify(items);
+      document.getElementById("orderItemsText").value = items.map(i => `${i.name} x${i.qty} ($${i.lineTotal})`).join("\n");
+      document.getElementById("inputSubtotal").value = subtotal;
+      document.getElementById("inputShippingFee").value = shippingFee;
+      document.getElementById("inputGrandTotal").value = grandTotal;
+    }
+
+    // Filter tabs
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.cat;
+      renderProducts();
+    });
+
+    // Dynamic shipping address label
+    shippingMethodEl.addEventListener("change", () => {
+      const val = shippingMethodEl.value;
+      if (val === "myship") {
+        addressLabelEl.innerHTML = '7-ELEVEN 取貨門市（店名／店號）<span class="req">*</span>';
+        shippingAddressEl.placeholder = "例如：竹田門市（店號 123456）";
+      } else if (val === "cvs") {
+        addressLabelEl.innerHTML = '超商取貨門市（超商別＋店名）<span class="req">*</span>';
+        shippingAddressEl.placeholder = "例如：全家 竹田農會店";
+      } else {
+        addressLabelEl.innerHTML = '宅配收件地址<span class="req">*</span>';
+        shippingAddressEl.placeholder = "請輸入完整縣市、區、路名與門牌號碼";
+      }
+      renderCart();
+    });
+
+    // Submit form
+    const orderModal = document.getElementById("orderModal");
+    const modalPreview = document.getElementById("modalPreview");
+    let lastSummaryText = "";
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const subtotal = Number(document.getElementById("inputSubtotal").value || 0);
+      if (subtotal <= 0) {
+        alert("請先從上方菜單至少選擇 1 件商品再送出訂單喔！");
+        document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const ig = document.getElementById("customerIg").value.trim();
+      const email = document.getElementById("customerEmail").value.trim();
+      const shipLabel = shippingMethodEl.options[shippingMethodEl.selectedIndex].text;
+      const address = shippingAddressEl.value.trim();
+      const note = document.getElementById("orderNote").value.trim() || "無";
+      const itemsText = document.getElementById("orderItemsText").value;
+      const shippingFee = document.getElementById("inputShippingFee").value;
+      const grandTotal = document.getElementById("inputGrandTotal").value;
+
+      lastSummaryText =
+`【LIFU MEOW 布列塔尼酥餅訂購單】
+訂購人：${name}
+手機：${phone}
+IG：${ig}${email ? "\nEmail：" + email : ""}
+寄送方式：${shipLabel}
+收件／門市：${address}
+
+【訂購品項】
+${itemsText}
+
+商品小計：NT$${subtotal}
+運費：NT$${shippingFee}
+訂單總金額：NT$${grandTotal}
+備註：${note}`;
+
+      // If GAS URL is configured, POST form data
+      if (GAS_WEB_APP_URL) {
+        try {
+          const formData = new FormData(e.target);
+          await fetch(GAS_WEB_APP_URL, { method: "POST", body: formData, mode: "no-cors" });
+        } catch (err) {
+          console.error("GAS submit error:", err);
+        }
+      }
+
+      modalPreview.textContent = lastSummaryText;
+      orderModal.classList.add("open");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      orderModal.classList.remove("open");
+    });
+
+    orderModal.addEventListener("click", (e) => {
+      if (e.target === orderModal) orderModal.classList.remove("open");
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        const btn = document.getElementById("copyOrderBtn");
+        btn.textContent = "已複製成功！";
+        setTimeout(() => { btn.textContent = "複製訂單明細"; }, 2000);
+      } catch {
+        alert("複製失敗，請手動選取文字複製。");
+      }
+    });
+
+    // Init
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
